@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #060814;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(244, 63, 94, 0.14), transparent 34%),
+      radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.14), transparent 34%),
+      radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.12), transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+@keyframes fighterIdle {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-7px) scaleY(1.02); }
+}
+
+@keyframes fighterVictory {
+  0%, 100% { transform: translateY(0px) scale(1.05); }
+  50% { transform: translateY(-16px) scale(1.1); }
+}
+
+@keyframes ringShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(6px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+
+@keyframes hitFlash {
+  0%, 100% { filter: brightness(1); }
+  30%, 70% { filter: brightness(2.2) drop-shadow(0 0 18px rgba(255,255,255,0.9)); }
+}
+
+@keyframes floatDamage {
+  0% { opacity: 0; transform: translateY(8px) scale(0.7); }
+  25% { opacity: 1; transform: translateY(-8px) scale(1.15); }
+  100% { opacity: 0.95; transform: translateY(-18px) scale(1); }
+}
+
+@keyframes scanBeam {
+  0%, 100% { transform: translateX(-90px); opacity: 0.65; }
+  50% { transform: translateX(90px); opacity: 1; }
+}
+
+@keyframes crowdCheer {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-fighter-idle {
+  animation: fighterIdle 1.1s ease-in-out infinite;
+}
+
+.animate-fighter-idle-delayed {
+  animation: fighterIdle 1.1s ease-in-out 0.35s infinite;
+}
+
+.animate-fighter-victory {
+  animation: fighterVictory 0.75s ease-in-out infinite;
+}
+
+.animate-ring-shake {
+  animation: ringShake 0.45s ease-in-out infinite;
+}
+
+.animate-hit-flash {
+  animation: hitFlash 0.55s ease-in-out infinite;
+}
+
+.animate-damage-pop {
+  animation: floatDamage 0.7s ease-out forwards;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 1.2s ease-in-out infinite;
+}
+
+.animate-crowd {
+  animation: crowdCheer 0.9s ease-in-out infinite;
+}
